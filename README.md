@@ -1,7 +1,7 @@
 # Cosori Kettle Local for Home Assistant
 
 Local Bluetooth control of the **Cosori CS108-NK** smart gooseneck kettle, with no cloud and no VeSync app.
-Built on [python-cosori-kettle](https://github.com/andrewmitchell-automations/python-cosori-kettle).
+Built on [python-cosori-kettle](https://github.com/alphaomegateam/python-cosori-kettle).
 
 "Local" tells it apart from Cosori's cloud integration (VeSync): this one talks to the kettle directly.
 

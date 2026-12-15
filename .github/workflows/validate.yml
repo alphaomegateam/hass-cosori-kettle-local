@@ -30,7 +30,7 @@ jobs:
           path: hass-cosori-kettle
       - uses: actions/checkout@v7
         with:
-          repository: andrewmitchell-automations/python-cosori-kettle
+          repository: alphaomegateam/python-cosori-kettle
           path: python-cosori-kettle
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv run --python 3.14 ruff check . && uv run --python 3.14 pytest
