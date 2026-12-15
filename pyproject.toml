@@ -1,0 +1,40 @@
+[project]
+name = "hass-cosori-kettle-local"
+version = "0.1.0"
+description = "Home Assistant integration for the Cosori CS108-NK smart kettle."
+requires-python = ">=3.14.2"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest-homeassistant-custom-component>=0.13.375",
+    "python-cosori-kettle",
+    "ruff",
+    # Requirements of HA's bluetooth component, which the test plugin does not install
+    "aiousbwatcher",
+    "serialx",
+    "pyserial",
+    "habluetooth",
+    "bluetooth-adapters",
+    "bluetooth-auto-recovery",
+    "bluetooth-data-tools",
+    "bleak-retry-connector",
+    "dbus-fast",
+    "pyudev",
+]
+
+[tool.uv.sources]
+# Until the library is on PyPI; CI checks out the library repo next to this one.
+python-cosori-kettle = { path = "../python-cosori-kettle", editable = true }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]

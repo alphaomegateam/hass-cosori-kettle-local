@@ -1,0 +1,122 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the kettle to set up.",
+        "data": {
+          "address": "Kettle",
+          "name": "Name"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Set up the Cosori kettle at {address}?",
+        "data": {
+          "name": "Name"
+        }
+      },
+      "pair": {
+        "title": "Pair the kettle",
+        "description": "Put the kettle in pairing mode, then select **Submit**.\n\nThis replaces the kettle's pairing with the VeSync app."
+      },
+      "reauth_confirm": {
+        "title": "Pair the kettle again",
+        "description": "The kettle rejected Home Assistant's key, probably because it was paired with the VeSync app again. Pair it with Home Assistant again."
+      }
+    },
+    "error": {
+      "not_in_pairing_mode": "The kettle is not in pairing mode. Put it in pairing mode and try again.",
+      "cannot_connect": "Could not connect to the kettle. Close the VeSync app and check that a Bluetooth adapter or proxy is in range.",
+      "not_found": "Home Assistant cannot see the kettle right now. Check that a Bluetooth adapter or proxy is in range."
+    },
+    "abort": {
+      "already_configured": "This kettle is already set up.",
+      "no_devices_found": "No Cosori kettle found. Close the VeSync app, check that a Bluetooth adapter or proxy is in range, and try again.",
+      "not_supported": "This device is not a supported Cosori kettle.",
+      "reauth_successful": "The kettle is paired again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_temperature": {
+        "name": "Water temperature"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "state": {
+        "name": "State",
+        "state": {
+          "idle": "Idle",
+          "heating": "Heating",
+          "holding": "Holding",
+          "off_base": "Off the base",
+          "unknown": "Unknown"
+        }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "green": "Green tea (180 °F)",
+          "oolong": "Oolong (195 °F)",
+          "coffee": "Coffee (205 °F)",
+          "boil": "Boil / black tea (212 °F)",
+          "mybrew": "MyBrew"
+        }
+      },
+      "default_hold_time": {
+        "name": "Default hold time"
+      }
+    },
+    "binary_sensor": {
+      "heating": {
+        "name": "Heating"
+      },
+      "on_base": {
+        "name": "On base"
+      }
+    },
+    "button": {
+      "start_green": {
+        "name": "Green Tea (180 °F)"
+      },
+      "start_oolong": {
+        "name": "Oolong (195 °F)"
+      },
+      "start_coffee": {
+        "name": "Coffee (205 °F)"
+      },
+      "start_boil": {
+        "name": "Boil (212 °F)"
+      },
+      "start_mybrew": {
+        "name": "MyBrew start"
+      },
+      "stop": {
+        "name": "Stop"
+      }
+    },
+    "number": {
+      "mybrew_temperature": {
+        "name": "MyBrew temperature"
+      },
+      "hold_time": {
+        "name": "Hold time"
+      }
+    },
+    "switch": {
+      "hold": {
+        "name": "Hold temperature"
+      },
+      "always_hold": {
+        "name": "Always hold temperature"
+      },
+      "maintain_hold": {
+        "name": "Maintain hold off base"
+      },
+      "alert": {
+        "name": "Ready alert"
+      }
+    }
+  }
+}
