@@ -7,19 +7,21 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "pytest-homeassistant-custom-component>=0.13.375",
+    "pytest-homeassistant-custom-component==0.13.375",
     "python-cosori-kettle",
     "ruff",
-    # Requirements of HA's bluetooth component, which the test plugin does not install
+    # Requirements of HA's bluetooth component, which the test plugin does not install.
+    # Pinned to the versions in that component's manifest for the HA release the test
+    # plugin pins (2026.10.4); unpinned, a newer habluetooth broke the plugin's fixtures.
     "aiousbwatcher",
     "serialx",
     "pyserial",
-    "habluetooth",
-    "bluetooth-adapters",
-    "bluetooth-auto-recovery",
-    "bluetooth-data-tools",
-    "bleak-retry-connector",
-    "dbus-fast",
+    "habluetooth==7.1.2",
+    "bluetooth-adapters==2.4.0",
+    "bluetooth-auto-recovery==1.6.4",
+    "bluetooth-data-tools==1.29.24",
+    "bleak-retry-connector==4.7.1",
+    "dbus-fast==5.0.22",
     "pyudev",
 ]
 
